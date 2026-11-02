@@ -1,0 +1,55 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: avtopark-postgres
+    environment:
+      POSTGRES_DB: avtopark
+      POSTGRES_USER: avtopark
+      POSTGRES_PASSWORD: avtopark
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U avtopark -d avtopark"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # Тестовый SMTP-сервер: все письма видны в веб-интерфейсе http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: avtopark-mailpit
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  app:
+    build: .
+    container_name: avtopark-app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/avtopark
+      DB_USERNAME: avtopark
+      DB_PASSWORD: avtopark
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-demo}
+      EMAIL_NOTIFICATIONS_ENABLED: "true"
+      MAIL_HOST: mailpit
+      MAIL_PORT: 1025
+      EMAIL_RECIPIENTS: fleet@example.com
+      TZ: Europe/Moscow
+    ports:
+      - "8080:8080"
+
+  web:
+    build: ./frontend
+    container_name: avtopark-web
+    depends_on:
+      - app
+    ports:
+      - "3000:80"
+
+volumes:
+  pgdata:
