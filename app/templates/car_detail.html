@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ car.plate }} · Автопарк-ТО{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('cars.car_list') }}">← К списку автомобилей</a></p>
+<h1>{{ car.brand }} {{ car.model }} <span class="plate">{{ car.plate }}</span></h1>
+
+<section class="card">
+  <dl>
+    <dt>Госномер</dt><dd>{{ car.plate }}</dd>
+    <dt>Марка</dt><dd>{{ car.brand }}</dd>
+    <dt>Модель</dt><dd>{{ car.model }}</dd>
+    <dt>VIN</dt><dd class="mono">{{ car.vin }}</dd>
+    <dt>Текущий пробег</dt><dd>{{ "{:,}".format(car.mileage).replace(",", " ") }} км</dd>
+    <dt>В эксплуатации с</dt><dd>{{ car.in_service_date }}</dd>
+  </dl>
+</section>
+
+<h2>План технического обслуживания</h2>
+{% if plans %}
+<table>
+  <thead><tr><th>Работа</th><th>Интервал</th><th>Последнее выполнение</th><th>Статус</th></tr></thead>
+  <tbody>
+  {% for p in plans %}
+    <tr>
+      <td>{{ p.work_name }}</td>
+      <td>{% if p.interval_km %}{{ p.interval_km }} км{% endif %}{% if p.interval_km and p.interval_days %} / {% endif %}{% if p.interval_days %}{{ p.interval_days }} дн.{% endif %}</td>
+      <td>{% if p.last_date %}{{ p.last_date }}, {{ p.last_mileage }} км{% else %}—{% endif %}</td>
+      <td><span class="status {{ p.status }}">{{ status_names[p.status] }}</span></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p class="empty">План ТО не задан.</p>{% endif %}
+
+<h2>История обслуживания</h2>
+{% if history %}
+<table>
+  <thead><tr><th>Дата</th><th class="num">Пробег, км</th><th>Выполненные работы</th><th>Комментарий</th></tr></thead>
+  <tbody>
+  {% for h in history %}
+    <tr><td>{{ h.done_date }}</td><td class="num">{{ h.mileage }}</td><td>{{ h.work_type }}</td><td>{{ h.comment }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}<p class="empty">Записей об обслуживании пока нет.</p>{% endif %}
+{% endblock %}
