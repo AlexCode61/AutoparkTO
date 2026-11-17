@@ -1,0 +1,4 @@
+# Unit-тесты не поднимают контекст Spring; файл нужен, чтобы случайно не подключиться к рабочей БД.
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/avtopark_test
