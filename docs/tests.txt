@@ -1,0 +1,9 @@
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.128 s -- in ru.avtopark.to.export.CsvWriterTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in ru.avtopark.to.forecast.WearCalculatorTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in ru.avtopark.to.maintenance.MaintenanceStatusTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in ru.avtopark.to.maintenance.ServiceDueCalculatorTest
+17:29:32.492 [main] ERROR org.testcontainers.dockerclient.DockerClientProviderStrategy -- Could not find a valid Docker environment. Please check configuration. Attempted configurations were:
+[WARNING] Tests run: 4, Failures: 0, Errors: 0, Skipped: 4, Time elapsed: 0 s -- in ru.avtopark.to.MaintenanceFlowIntegrationTest
+[WARNING] Tests run: 24, Failures: 0, Errors: 0, Skipped: 4
+[INFO] BUILD SUCCESS
+[INFO] Finished at: 2026-12-14T17:29:32+03:00
